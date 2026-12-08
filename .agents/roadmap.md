@@ -247,18 +247,18 @@ Reusable workflows from `pedrobtz/r-actions`; the scaffold's three exist at `@v1
 
 ---
 
-## Stage 6 — Release 0.1.0 · S
+## Stage 6 — v0.1.0 readiness · S
 
-**Status:** not started. Waits for zufast on CRAN.
+**Status:** not started. zufast is on CRAN (0.1.1, *verified 2026-12-08*).
 
 **Do**
 
 - Remove `Remotes:`; rebuild and check against zufast's CRAN tarball.
 - Verify each §19 acceptance criterion in a table naming what verifies it.
 - `Version: 0.1.0` and the NEWS heading; `R CMD check --as-cran --run-donttest` 0/0/0; the `cran-extrachecks` and `review-cran-submission` skills.
-- Submit. After acceptance: tag `v0.1.0`, GitHub release, bump to `0.1.0.9000`, close the parent issue, open dastash's adoption issue.
+- Not in this stage: the submission (`pkg-submit`), and after acceptance the tag, release and `.9000` bump (`cran-release.yml`, `cran-accepted`) and dastash's adoption issue.
 
-**Exit:** on CRAN.
+**Exit:** ready to submit: every item above done on the default branch.
 
 ---
 
