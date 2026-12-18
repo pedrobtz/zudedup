@@ -65,7 +65,7 @@ Reusable workflows from `pedrobtz/r-actions`; the scaffold's three exist at `@v1
 | 3 — The filesystem store and the backend interface | M | 2 | `dedup_store()`, `dedup_backend()`, `dedup_put()`, `dedup_get()`, `dedup_has()`, `dedup_missing()`, `dedup_delete()`; the manifest guards |
 | 4 — Diff, gc, verify; the concurrency tests | S | 3 | `dedup_diff()`, `dedup_gc()`, `dedup_verify()`; the two-process test; the crash test |
 | 5 — Conformance against Python `fastcdc`; benchmarks; docs | M | 4 | `conformance.yaml`; `tools/run-benchmarks`; vignette; `cran-comments.md` |
-| 6 — Release 0.1.0 | S | 5, and zufast on CRAN | the submission |
+| 6 — Release 0.1.0 | S | 5, and zufast on CRAN | `Version: 0.1.0`, the `NEWS.md` heading and the §19 table; the submission is not part of it (CRAN deferred 2026-12-18) |
 
 ---
 
@@ -249,7 +249,7 @@ Reusable workflows from `pedrobtz/r-actions`; the scaffold's three exist at `@v1
 
 ## Stage 6 — v0.1.0 readiness · S
 
-**Status:** not started. zufast is on CRAN (0.1.1, *verified 2026-12-08*).
+**Status:** done 2026-12-18 ([#8](https://github.com/pedrobtz/zudedup/issues/8)), with the deviations below. zufast is on CRAN (0.1.1, *verified 2026-12-08*), zucrypt 0.1.1 and zujson 0.1.1 too.
 
 **Do**
 
@@ -259,6 +259,30 @@ Reusable workflows from `pedrobtz/r-actions`; the scaffold's three exist at `@v1
 - Not in this stage: the submission (`pkg-submit`), and after acceptance the tag, release and `.9000` bump (`cran-release.yml`, `cran-accepted`) and dastash's adoption issue.
 
 **Exit:** ready to submit: every item above done on the default branch.
+
+**Deviations (CRAN deferred 2026-12-18; r-universe first).** CRAN submission is optional and deferred, and the first release goes to r-universe from `main`.
+
+- *Not done: remove `Remotes:`.* It stays (`pedrobtz/zufast@main`, `pedrobtz/zucrypt@main`); it is removed when a CRAN submission is prepared. Both packages are on CRAN at versions that satisfy `DESCRIPTION`, so nothing needs the field, and nothing requires it gone for r-universe. Design §6 and the dependency table say so.
+- *Not done: rebuild and check against zufast's CRAN tarball as a gate.* The local check ran against the installed CRAN zufast 0.1.1; CI installs from `Remotes:`.
+- *Skipped: `cran-extrachecks` and `review-cran-submission`*, which are submission checks. `cran-comments.md` is kept accurate and not otherwise worked on.
+- *Skipped: `R CMD check` "New submission" NOTE*, which only arises on a CRAN submission.
+- *Skipped: the submission, tag and GitHub release.* None is made; the submission is [#43](https://github.com/pedrobtz/zudedup/issues/43), not a stage. The version is `0.1.0` with no `.9000` heading in `NEWS.md`.
+
+**What actually happened**
+
+- `DESCRIPTION` is `Version: 0.1.0`; `NEWS.md` opens with `# zudedup 0.1.0`.
+- `devtools::document()` changes nothing; `devtools::test(shuffle = TRUE)` is green (467 expectations); `devtools::check(cran = TRUE, args = c("--as-cran", "--run-donttest"))` is 0 errors, 0 warnings, and one NOTE that is only the git worktree's `.git` file.
+- The §19 criteria, each with what verifies it:
+
+| § 19 | Verified by |
+|---|---|
+| 1 | `DESCRIPTION`: `Imports` is `zujson` alone; `LinkingTo: zufast (>= 0.1.0)`; the CI legs build against zufast 0.1.1 and `R-CMD-check.yaml` on three platforms |
+| 2 | `tests/testthat/test-boundaries.R` against `boundaries.tsv` and `boundaries-small.tsv`, on every `R-CMD-check.yaml` platform |
+| 3 | `test-block-independence.R`, and `fuzz_cdc` in `hardening.yaml` with its canary |
+| 4 | `conformance.yaml` (Python `fastcdc` 1.7.0 with the substituted table, and `xxhsum`) |
+| 5 | the two-process and crash tests in `test-concurrency.R` |
+| 6 | the corruption tests in `test-store.R` and the `GUARD` tests in `test-validate.R`, each proved load-bearing by `tools/run-mutation-check` |
+| 7 | `devtools::check(cran = TRUE, args = c("--as-cran", "--run-donttest"))` locally and `R-CMD-check.yaml` in CI; `tools/check-symbols` in `hardening.yaml` for the exported symbols |
 
 ---
 

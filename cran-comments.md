@@ -18,7 +18,7 @@ reusable workflows, with `--as-cran`:
 
 ## Notes for the reviewer
 
-* zudedup links to zufast (`LinkingTo`), which was submitted first.
+* zudedup links to zufast (`LinkingTo`), which is on CRAN (0.1.1).
 * The C code is checked by libFuzzer under ASan and UBSan, a lint gate, a
   symbol check and a mutation check on every guard (`hardening.yaml`), and
   its chunk boundaries agree with the Python `fastcdc` package's
