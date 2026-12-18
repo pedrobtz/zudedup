@@ -80,7 +80,8 @@ only with a recorded decision. zudedup depends on siblings before CRAN does:
 `LinkingTo: zufast (>= 0.1.0)` and `Suggests: zucrypt`, both from `Remotes:`
 during development. `Remotes:` stays through 0.1.0 (CRAN is deferred, decided
 2026-12-18) and goes when a CRAN submission is prepared. Sibling packages that
-depend on this one: none yet; `dastash` will depend on zudedup after it is on CRAN, not before.
+depend on this one: none yet; `dastash` will depend on zudedup after it is on
+CRAN, not before.
 
 **The format constants are not versioned at all.** The gear table
 (`src/zdd_gear.h`), the mask placement and the boundary fixture never change
