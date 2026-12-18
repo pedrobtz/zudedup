@@ -58,11 +58,12 @@ that cannot be opened is a `zudedup_io_error` (#18), and #22 records the
 post-0.1.0 work (`dedup_serialize()`/`dedup_unserialize()`, the compression
 caveat, `dedup_diff()` against zudiff).
 
-Stage 6, the release (#8), is not started. It waited for zufast (and
-zucrypt, a `Suggests`) on CRAN; both are there now (zufast 0.1.0 on
-2026-10-21, zucrypt 0.1.0 on 2026-10-23, checked 2026-11-11), so it is
-unblocked, but `Remotes:` still points at their `main` branches. zudedup is
-not on CRAN.
+**2026-12-18: Stage 6 (#8) done.** `Version: 0.1.0`, `# zudedup 0.1.0` in
+`NEWS.md`, and the §19 table in the roadmap. CRAN is deferred: the first
+release goes to r-universe from `main`, so `Remotes:` stays
+(`pedrobtz/zufast@main`, `pedrobtz/zucrypt@main`; both are on CRAN and satisfy
+`DESCRIPTION`), and the CRAN-only exit items are recorded as deviations in the
+roadmap. No tag and no GitHub release yet; the submission is #43.
 
 Update this section at the end of every stage.
 
@@ -77,9 +78,9 @@ Until the first release the R API may change freely, **except the backend
 interface** (design §9), which other packages will program against: change it
 only with a recorded decision. zudedup depends on siblings before CRAN does:
 `LinkingTo: zufast (>= 0.1.0)` and `Suggests: zucrypt`, both from `Remotes:`
-during development. `Remotes:` goes at Stage 6, and the release is checked
-against zufast's CRAN tarball. Sibling packages that depend on this one:
-none yet; `dastash` will depend on zudedup after it is on CRAN, not before.
+during development. `Remotes:` stays through 0.1.0 (CRAN is deferred, decided
+2026-12-18) and goes when a CRAN submission is prepared. Sibling packages that
+depend on this one: none yet; `dastash` will depend on zudedup after it is on CRAN, not before.
 
 **The format constants are not versioned at all.** The gear table
 (`src/zdd_gear.h`), the mask placement and the boundary fixture never change
@@ -250,9 +251,9 @@ has been seen to fail.
 
 The shared release steps apply. What is specific to zudedup:
 
-- **Entering `Pre-flight`** (Stage 6) also needs `Remotes:` removed and the
-  package checked against zufast's CRAN tarball, and each design §19
-  acceptance criterion verified in a table naming what verifies it.
+- **Entering `Pre-flight`** also needs `Remotes:` removed and the package
+  checked against zufast's CRAN tarball. The §19 table is in the roadmap's
+  Stage 6.
 - **After acceptance,** also open dastash's adoption issue.
 
 ## Continuous integration

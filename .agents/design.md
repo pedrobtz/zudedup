@@ -64,7 +64,7 @@ These are zudedup's cells for the family table that alignment rule R1 of [`zu-fa
 | `LinkingTo` | `zufast (>= 0.1.0)` |
 | `Imports` | `zujson` (D9) for the store's metadata file; `jsonlite` until 2026-10-10 |
 | `Suggests` | `zucrypt`, `callr`, `testthat`, `withr`, `knitr`, `rmarkdown` (not `dastash`: it will depend on zudedup, and is not on CRAN) |
-| `Remotes` (development only) | `pedrobtz/zufast@main`, `pedrobtz/zucrypt@main` |
+| `Remotes` | `pedrobtz/zufast@main`, `pedrobtz/zucrypt@main`, kept for 0.1.0 (2026-12-18: CRAN is deferred and the first release goes to r-universe from `main`; both packages are on CRAN at versions that satisfy `DESCRIPTION`) |
 | `Depends: R` | 4.1 (R2) |
 | Language | en-GB (R2) |
 
@@ -283,7 +283,7 @@ The chunker reads bytes and computes a hash; it cannot be made to allocate by it
 
 ## 14. Build, portability and CRAN
 
-- C99, the family's lint flags; `LinkingTo: zufast (>= 0.1.0)`; `Imports: zujson` for the store metadata file (D9); `Suggests: zucrypt, dastash, callr, testthat (>= 3.0.0), withr`. During development `Remotes: pedrobtz/zufast@main`, removed before submission (alignment R10.2).
+- C99, the family's lint flags; `LinkingTo: zufast (>= 0.1.0)`; `Imports: zujson` for the store metadata file (D9); `Suggests: zucrypt, dastash, callr, testthat (>= 3.0.0), withr`. `Remotes: pedrobtz/zufast@main, pedrobtz/zucrypt@main` stays through 0.1.0; it is removed only when a CRAN submission is prepared (decided 2026-12-18, CRAN deferred).
 - `src/Makevars`: `PKG_CFLAGS = $(C_VISIBILITY)`, hand-listed `OBJECTS`, portable make only; the shared object exports `R_init_zudedup` only (`tools/check-symbols`).
 - Licence MIT; `Language: en-GB`; `.Rbuildignore` covers `.agents/`, `.claude/`, `tools/`, `fuzz/`.
 - CRAN order: after `zufast` (tagged 0.1.0, not on CRAN on 2026-10-08). Nothing else waits on zudedup; `dastash` adopts it after.
