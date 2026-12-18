@@ -1,9 +1,8 @@
 # Changelog
 
-## zudedup 0.0.0.9000
+## zudedup 0.1.0
 
-The development version of the first release, 0.1.0 (this heading
-becomes `# zudedup 0.1.0` when it is submitted).
+First release.
 
 - [`dedup_chunk()`](https://pedrobtz.github.io/zudedup/reference/dedup_chunk.md)
   splits a raw vector, a connection or a file into content-defined

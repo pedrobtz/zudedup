@@ -27,7 +27,7 @@ XXH3-128, the default hash, is fast and not cryptographic.
 ``` r
 zudedup_info()
 #> $version
-#> [1] "0.0.0.9000"
+#> [1] "0.1.0"
 #> 
 #> $zufast
 #> [1] "0.1.1"
