@@ -280,3 +280,10 @@ The workflows, all calling `pedrobtz/r-actions` pinned by commit:
 Dependabot updates the GitHub Actions weekly. **Stage pull requests carry
 `full-ci`**, a deviation from the shared quick-by-default rule that the
 roadmap sets. Nothing is vendored, so there is no `vendor.yaml`.
+
+Main is checked weekly: `R-CMD-check.yaml`, `coverage.yaml`,
+`hardening.yaml`, `native-checks.yaml` run on Saturdays between 21:13 and
+21:28 UTC, five minutes apart, in the package's own slot of the portfolio's
+weekend window. The `schedule:` triggers were removed on 2026-11-15, while
+the repository was private and Actions minutes were metered, and restored on
+2026-12-22 now that it is public.
