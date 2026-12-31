@@ -4,8 +4,12 @@
 on:
   # No `push:`: a pull request already checks its merge with main,
   # and the schedule checks main (r-actions README, "Pushes to main").
+  # On a pull request, only `full-ci` runs this, once; the next push does
+  # not (ci.md, Lean PRs). A push still starts the workflow, with every job
+  # skipped and no runner taken, so that it cancels a full run of the commit
+  # it replaces.
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [synchronize, labeled]
   schedule:
     # Weekly, so a latent problem surfaces without waiting for a push.
     - cron: "28 21 * * 6"
@@ -21,12 +25,20 @@ concurrency:
 
 jobs:
   sanitizers:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/sanitizers.yml@v1
     with:
       asan: true
       profile: ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'full-ci') && 'quick' || 'full' }}
 
   valgrind:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/valgrind.yml@v1
     with:
       # A thread-local block of cli's timer thread, reported as possibly
@@ -35,12 +47,20 @@ jobs:
       profile: ${{ github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'full-ci') && 'quick' || 'full' }}
 
   lto:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/lto.yml@v1
 
   # ZUDEDUP_SKIP_HEAVY skips the 100 MB properties and the fixture-scale
   # tests: they test values, not PROTECT discipline, and under gctorture they
   # would take hours (Stage 2's first run timed out at two hours).
   gctorture:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/gctorture.yml@v1
     with:
       profile: ${{ github.event_name == 'pull_request' && 'quick' || 'full' }}
@@ -52,6 +72,10 @@ jobs:
   # zufast (LinkingTo) is not on CRAN, which is all the rchk image installs
   # from: github-packages installs it first. Drop it once zufast is on CRAN.
   rchk:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/rchk.yml@v1
     with:
       fail-on-findings: true
